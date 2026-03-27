@@ -1,0 +1,24 @@
+.ruler {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  background: var(--color-surface-container-low);
+}
+
+.canvas {
+  flex: 1;
+  height: 24px;
+}
+
+.info {
+  padding: 0 var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.coord {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}

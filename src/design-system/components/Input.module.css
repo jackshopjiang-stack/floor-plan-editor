@@ -1,0 +1,108 @@
+/* Input.module.css -- "The Architectural Atelier" */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  line-height: 1.4;
+  user-select: none;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  height: 32px;
+  padding: 0 var(--spacing-sm);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--color-on-surface);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--color-outline-variant);
+}
+
+.input:hover {
+  background: rgba(26, 28, 30, 0.04);
+}
+
+.input:focus {
+  background: var(--color-surface-container-lowest);
+  border-color: var(--color-primary);
+}
+
+/* ---- Number variant ---- */
+
+.number {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  text-align: right;
+}
+
+/* Hide browser number spinners */
+.number::-webkit-inner-spin-button,
+.number::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.number {
+  -moz-appearance: textfield;
+}
+
+/* ---- Suffix (unit label) ---- */
+
+.hasSuffix .input {
+  padding-right: calc(var(--spacing-sm) + var(--suffix-width, 24px));
+}
+
+.suffix {
+  position: absolute;
+  right: var(--spacing-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-on-surface-variant);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+/* ---- Disabled ---- */
+
+.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---- Error state ---- */
+
+.error .input {
+  border-color: var(--color-error);
+}
+
+.errorMessage {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  line-height: 1.3;
+}

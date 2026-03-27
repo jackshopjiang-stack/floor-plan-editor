@@ -1,0 +1,81 @@
+/*
+ * glassmorphism.css
+ * "The Architectural Atelier" -- Glassmorphism utility classes
+ *
+ * These classes provide layered, frosted-glass effects used throughout
+ * the floor plan editor for toolbars, panels, modals, and tooltips.
+ * They rely on the CSS custom properties defined in theme.css.
+ *
+ * Usage:
+ *   <div class="glass">...</div>
+ *   <nav class="glass-toolbar">...</nav>
+ */
+
+/* ------------------------------------------------------------------ */
+/* Base Glass                                                         */
+/* ------------------------------------------------------------------ */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: var(--shadow-ambient);
+}
+
+/* ------------------------------------------------------------------ */
+/* Toolbar Glass                                                      */
+/* Slightly more opaque for persistent chrome at the top / side.      */
+/* ------------------------------------------------------------------ */
+.glass-toolbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-toolbar);
+}
+
+/* ------------------------------------------------------------------ */
+/* Panel Glass                                                        */
+/* Used for floating property panels and side drawers.                */
+/* ------------------------------------------------------------------ */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ------------------------------------------------------------------ */
+/* Modal Glass                                                        */
+/* Higher contrast to stand out above a scrim overlay.                */
+/* ------------------------------------------------------------------ */
+.glass-modal {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Scrim / backdrop for modals */
+.glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 28, 30, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: var(--z-modal);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tooltip Glass                                                      */
+/* Compact, higher contrast for small floating labels.                */
+/* ------------------------------------------------------------------ */
+.glass-tooltip {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0px 2px 8px rgba(45, 51, 56, 0.10);
+}
